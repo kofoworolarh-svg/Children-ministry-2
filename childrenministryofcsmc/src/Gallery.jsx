@@ -29,6 +29,72 @@ const GALLERY_PHOTOS = [
     caption: "Growing in skill, character, and fellowship.",
     image: "imagesmain/photo13.png",
   },
+   {
+    id: 5,
+    title: "Children's Choir Ministration",
+    caption: "Singing praises unto Jesus with cheerful hearts.",
+    image: "imagesmain/photo15.png",
+  },
+  {
+    id: 6,
+    title: "First Sunday Fasting & Prayer",
+    caption: "Seeking God early in the days of our youth.",
+    image: "imagesmain/photo6.jpg",
+  },
+  {
+    id: 7,
+    title: "Sermon",
+    caption: "Hiding God's Word in our hearts so we shine as light.",
+    image: "imagesmain/photo14.png",
+  },
+  {
+    id: 8,
+    title: "Children's Harvest & Thanksgiving",
+    caption: "Celebrating God's goodness together at Zion Ojodu.",
+    image: "imagesmain/photo16.png",
+  },
+  {
+    id: 9,
+    title: "Teachers & Little Cherubs",
+    caption: "Dedicated teachers guiding children in the way of the Word.",
+    image: "imagesmain/photo10.png",
+  },
+  {
+    id: 10,
+    title: "Bible Quiz & Sword Drill",
+    caption: "Sharpening our knowledge of the Scriptures together.",
+    image: "imagesmain/photo21.png",
+  },
+  {
+    id: 11,
+    title: "Drama & Choreography Ministration",
+    caption: "Using our creative talents to share the message of Christ.",
+    image: "imagesmain/photo17.png",
+  },
+  {
+    id: 12,
+    title: "Fellowship & Smiling Faces",
+    caption: "Building godly friendships in love and unity.",
+    image: "imagesmain/photo20.png",
+  },
+  {
+    id: 13,
+    title: "Special Children's Day Celebration",
+    caption: "Raising champions in all that pertains to life and godliness.",
+    image: "imagesmain/photo19.png",
+  },
+  {
+    id: 14,
+    title: "Prayer & Intercession Time",
+    caption: "Bringing our requests to God with thanksgiving.",
+    image: "imagesmain/photo7.jpg",
+  },
+  {
+    id: 15,
+    title: "CM Shining Star Family",
+    caption: "Cherubim & Seraphim Movement Church, Zion (Ojodu Branch).",
+    image: "imagesmain/photo18.png",
+  },
 ];
 
 export default function Gallery({ logo }) {
