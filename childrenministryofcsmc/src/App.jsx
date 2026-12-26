@@ -1,89 +1,52 @@
-// import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
-// import Home from "./Home"
-// import { useState, useEffect } from "react";
-// import MyWelcomeGif from "./assets/WELCOME22.gif"
-
-// function App() {
-
-//   const [showWelcomeAlert, setShowWelcomeAlert] = useState(true);
-
-//   return (
-//     <>
-//       <div className="app-container">
-//         {/* Your Welcome GIF Alert */}
-//         {showWelcomeAlert && (
-//           <div className="gif-overlay">
-//             <div className="gif-modal">
-//               {/* Top-right X close button */}
-//               <button
-//                 className="close-x-btn"
-//                 onClick={() => setShowWelcomeAlert(false)}
-//                 aria-label="Close alert"
-//               >
-//                 ✕
-//               </button>
-
-//               <img src={MyWelcomeGif} alt="Welcome!" className="welcome-gif" width={"100px"} height={"100px"} />
-
-//               <h2>Welcome C&S Little Cherubs!</h2>
-//               <p>We are so happy to have you here today!</p>
-
-//               {/* Bottom action close button */}
-//               <button
-//                 className="close-action-btn"
-//                 onClick={() => setShowWelcomeAlert(false)}
-//               >
-//                 Let's Explore!
-//               </button>
-//             </div>
-//           </div>
-//         )}
-//       </div>
-
-
-
-//       <Router>
-
-//         <Routes>
-//           <Route path="/" element={<Home />} />
-//         </Routes>
-//       </Router>
-//     </>
-//   );
-// }
-
-// export default App;
-
 import { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Link, useLocation, } from "react-router-dom";
 import Home from "./Home";
 import Gallery from "./Gallery";
+import Quiz from "./Quiz";
 import MyWelcomeGif from "./assets/WELCOME22.gif";
-import ChurchLogo from "./assets/chruch-logo.png"; // Update extension (.png/.jpg) if needed
-import "./App.css";
+import ChurchLogo from "./assets/chruch-logo.png";
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
 function App() {
-  const [showWelcomeAlert, setShowWelcomeAlert] = useState(true);
+  const [showWelcomeAlert, setShowWelcomeAlert] = useState(() => {
+    return !sessionStorage.getItem("cm_seen_welcome");
+  });
   const [particles, setParticles] = useState([]);
 
-  // JavaScript Welcome Animation: Generates 28 floating stars & sparkles on load
+  const closeWelcomeAlert = () => {
+    sessionStorage.setItem("cm_seen_welcome", "true");
+    setShowWelcomeAlert(false);
+  };
+
   useEffect(() => {
+    if (!showWelcomeAlert) return;
     const emojis = ["⭐", "✨", "🌟", "🕊️", "💛", "🎉"];
     const generated = Array.from({ length: 28 }, (_, i) => ({
       id: i,
       emoji: emojis[i % emojis.length],
-      left: Math.random() * 100, // Random horizontal position (%)
-      delay: Math.random() * 1.5, // Staggered start time (s)
-      duration: 2.5 + Math.random() * 2, // Speed (s)
-      size: 1.2 + Math.random() * 1.2, // Size (rem)
+      left: Math.random() * 100,
+      delay: Math.random() * 1.5,
+      duration: 2.5 + Math.random() * 2,
+      size: 1.2 + Math.random() * 1.2,
     }));
     setParticles(generated);
-  }, []);
+  }, [showWelcomeAlert]);
 
   return (
-    <>
-      {/* JAVASCRIPT FLOATING WELCOME PARTICLES */}
-      {showWelcomeAlert && (
+    <Router>
+
+      <ScrollToTop />
+      {/* {showWelcomeAlert && (
         <div className="welcome-particles-container" aria-hidden="true">
           {particles.map((p) => (
             <span
@@ -102,19 +65,20 @@ function App() {
         </div>
       )}
 
-      {/* WELCOME MODAL WITH LOGO & GIF ABOVE ALL OTHER WORDS */}
       {showWelcomeAlert && (
-        <div className="gif-overlay">
-          <div className="gif-modal bounce-in">
+        <div className="gif-overlay" onClick={closeWelcomeAlert}>
+          <div
+            className="gif-modal bounce-in"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               className="close-x-btn"
-              onClick={() => setShowWelcomeAlert(false)}
+              onClick={closeWelcomeAlert}
               aria-label="Close welcome alert"
             >
               ✕
             </button>
 
-            {/* PICTURES AT THE VERY TOP ABOVE ALL WORDS */}
             <div className="top-media-banner">
               <img
                 src={ChurchLogo}
@@ -134,26 +98,49 @@ function App() {
               Zion (Ojodu Branch)
             </p>
 
-            <button
-              className="close-action-btn"
-              onClick={() => setShowWelcomeAlert(false)}
+            <div
+              style={{
+                display: "flex",
+                gap: "10px",
+                justifyContent: "center",
+                flexWrap: "wrap",
+                marginTop: "12px",
+              }}
             >
-              Let&apos;s Shine! ✨
-            </button>
+              <button
+                className="close-action-btn"
+                style={{ marginTop: 0 }}
+                onClick={closeWelcomeAlert}
+              >
+                Let&apos;s Explore! ✨
+              </button>
+              <Link
+                to="/quiz"
+                className="close-action-btn"
+                style={{
+                  marginTop: 0,
+                  backgroundColor: "#2B8CEE",
+                  boxShadow: "0 4px 0 #1d4ed8",
+                  textDecoration: "none",
+                }}
+                onClick={closeWelcomeAlert}
+              >
+                Play Quiz 🎮
+              </Link>
+            </div>
           </div>
         </div>
-      )}
+      )} */}
 
-      <Router>
-        <Routes>
-          <Route
-            path="/"
-            element={<Home logo={ChurchLogo} welcomeGif={MyWelcomeGif} />}
-          />
-          <Route path="/gallery" element={<Gallery logo={ChurchLogo} />} />
-        </Routes>
-      </Router>
-    </>
+      <Routes>
+        <Route
+          path="/"
+          element={<Home logo={ChurchLogo} welcomeGif={MyWelcomeGif} />}
+        />
+        <Route path="/gallery" element={<Gallery logo={ChurchLogo} />} />
+        <Route path="/quiz" element={<Quiz logo={ChurchLogo} />} />
+      </Routes>
+    </Router>
   );
 }
 

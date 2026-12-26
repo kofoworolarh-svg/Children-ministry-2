@@ -1,9 +1,8 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import Header from "./components/Header";
+import "./Css/Home.css";
 import "./Css/Home.css";
 
-// Replace these sample imports with your actual photos in src/assets/
-// Example: import photo1 from "./assets/sunday1.jpg";
 const GALLERY_PHOTOS = [
   {
     id: 1,
@@ -29,7 +28,7 @@ const GALLERY_PHOTOS = [
     caption: "Growing in skill, character, and fellowship.",
     image: "imagesmain/photo13.png",
   },
-   {
+  {
     id: 5,
     title: "Children's Choir Ministration",
     caption: "Singing praises unto Jesus with cheerful hearts.",
@@ -97,35 +96,12 @@ const GALLERY_PHOTOS = [
   },
 ];
 
-export default function Gallery({ logo }) {
+export default function Gallery({logo}) {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   return (
     <div className="page-wrapper">
-      <header className="navbar">
-        <div className="navbar-container">
-          <div className="brand">
-            <img src={logo} alt="CM Shining Star" className="brand-logo-img" />
-            <div>
-              <h1 className="brand-title">CM Shining Star</h1>
-              <span className="brand-subtitle">
-                C&amp;S Movement Church, Zion (Ojodu)
-              </span>
-            </div>
-          </div>
-
-          <nav className="nav-links">
-            <Link to="/">Home</Link>
-            <Link to="/gallery" className="active-link">
-              Gallery 📸
-            </Link>
-          </nav>
-
-          <Link to="/" className="btn-accent">
-            ← Back Home
-          </Link>
-        </div>
-      </header>
+      <Header logo={logo} />
 
       <main className="main-content">
         <section className="hero-banner">
@@ -171,7 +147,11 @@ export default function Gallery({ logo }) {
             <img
               src={selectedPhoto.image}
               alt={selectedPhoto.title}
-              style={{ width: "100%", borderRadius: "16px", marginBottom: "12px" }}
+              style={{
+                width: "100%",
+                borderRadius: "16px",
+                marginBottom: "12px",
+              }}
             />
             <h2>{selectedPhoto.title}</h2>
             <p>{selectedPhoto.caption}</p>
