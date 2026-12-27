@@ -22,7 +22,7 @@ const LEADERS = [
   {
     id: 4,
     name: "S/l/L Abiola Adeniyi",
-    post: "Coordinator",
+    post: "Children Ministry Coordinator",
     image: "/imagesmain/leader4.png",
   },
   {

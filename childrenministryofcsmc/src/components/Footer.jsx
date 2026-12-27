@@ -53,7 +53,7 @@ export default function Footer() {
                         href="mailto:kofoworolarh@gmail.com"
                         className="creator-email-link"
                     >
-                        Kofoworola
+                        Abisola
                     </a>
                 </div>
             </div>

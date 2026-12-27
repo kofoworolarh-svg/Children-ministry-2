@@ -2,8 +2,10 @@ export default function VisitLocation() {
   const mapUrl =
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.005530470732!2d3.3600266999999993!3d6.646233399999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b938cbc71db6b%3A0x39e1f28f88690d12!2s26%20Baale%20St%2C%20Ojodu%2C%20101233%2C%20Lagos!5e0!3m2!1sen!2sng!4v1783077430144!5m2!1sen!2sng";
 
-  const directionsUrl =
-    "https://google.com";
+  const directionsUrl = new URL("/maps/dir/",  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.005530470732!2d3.3600266999999993!3d6.646233399999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b938cbc71db6b%3A0x39e1f28f88690d12!2s26%20Baale%20St%2C%20Ojodu%2C%20101233%2C%20Lagos!5e0!3m2!1sen!2sng!4v1783077430144!5m2!1sen!2sng");
+directionsUrl.searchParams.set("api", "1");
+directionsUrl.searchParams.set("destination", "6.6462334,3.3600267");
+
 
   return (
     <section className="yellow-box visit-box reveal-card">
@@ -68,3 +70,4 @@ export default function VisitLocation() {
     </section>
   );
 }
+  
