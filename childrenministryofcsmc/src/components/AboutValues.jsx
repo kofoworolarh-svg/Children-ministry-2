@@ -5,7 +5,7 @@ export default function AboutValues() {
         <h2 className="section-heading">WHO WE ARE</h2>
         <p className="who-we-are-sub">
           Children Ministry of Cherubim and Seraphim Movement Church, Zion
-          (City of Church Branch, Ojodu).
+          (City of God Branch, Ojodu).
         </p>
 
         <div className="cards-grid two-col">

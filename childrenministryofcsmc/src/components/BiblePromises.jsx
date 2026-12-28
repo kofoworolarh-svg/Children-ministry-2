@@ -85,7 +85,7 @@ export default function BiblePromises() {
         </div>
       )}
 
-      {showAllThemes && (
+      {/* {showAllThemes && (
         <div className="grouped-verses-grid">
           {GROUPED_SCRIPTURES.map((group, idx) => (
             <div key={idx} className="theme-verse-card featured-pop">
@@ -119,7 +119,7 @@ export default function BiblePromises() {
             ? "Show Today's Promise Only 🔼"
             : `See More Bible Promises (All ${GROUPED_SCRIPTURES.length} Sets) ✨`}
         </button>
-      </div>
+      </div> */}
     </section>
   );
 }

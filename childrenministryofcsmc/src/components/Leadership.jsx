@@ -3,7 +3,7 @@ import { useState } from "react";
 const LEADERS = [
   {
     id: 1,
-    name: "Snr/Sp/M/I/ M.A. Fayomi.",
+    name: "Snr/Sp/M/I/I/ M.A. Fayomi.",
     post: "Leader In-Charge",
     image: "/imagesmain/leader1.png",
   },
@@ -15,13 +15,13 @@ const LEADERS = [
   },
   {
     id: 3,
-    name: "Snr/Ap. Pastor Kayode Adejumo",
-    post: "Shepherd Youth Fellowship",
+    name: " M/S/A PASTOR OLUWAKAYODE SOLOMON AJUMOBI",
+    post: "Shepherd of Youths",
     image: "/imagesmain/leader3.png",
   },
   {
     id: 4,
-    name: "S/l/L Abiola Adeniyi",
+    name: "S/L/L Abiola Adeniyi",
     post: "Children Ministry Coordinator",
     image: "/imagesmain/leader4.png",
   },
